@@ -1,0 +1,71 @@
+openapi: 3.0.3
+info:
+  title: Классификатор отзывов
+  version: 1.0.0
+  description: API для анализа тональности отзывов интернет-магазина.
+
+servers:
+  - url: http://localhost:8080/api/v1
+
+paths:
+  /reviews/classify:
+    post:
+      summary: Классификация отзыва
+      description: Принимает текст отзыва и возвращает его категорию.
+      operationId: classifyReview
+      
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - text
+              properties:
+                text:
+                  type: string
+                  minLength: 1
+                  maxLength: 5000
+                  description: Текст отзыва
+            example:
+              text: "Товар ужасный, сломался через день!"
+              
+      responses:
+        '200':
+          description: Успешная классификация
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  category:
+                    type: string
+                    enum: ['critical', 'normal']
+                    description: Категория отзыва
+              example:
+                category: "critical"
+                
+        '400':
+          description: Некорректный запрос (пустой текст или слишком длинный)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+              example:
+                error: "Текст отзыва не может быть пустым"
+                
+        '500':
+          description: Внутренняя ошибка сервера (модель недоступна)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+              example:
+                error: "Сервис классификации временно недоступен"

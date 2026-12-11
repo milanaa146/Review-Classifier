@@ -1,0 +1,4 @@
+out/
+logs/
+*.class
+*.log
